@@ -1075,7 +1075,7 @@
             const updatedEl = document.getElementById('rates-updated-time');
             const TROY_OZ_TO_GRAM = 31.1034768;
             // Adjust international spot price for India Customs Duty (6%) + GST (3%) + local bullion spread (~1.095x)
-            const INDIA_LANDED_MULTIPLIER = 1.06 * 1.03 * 1.003;
+          const INDIA_LANDED_MULTIPLIER = 1.075 * 1.03 * 1.065;
 
             const renderRates = (spotGoldPerGram, spotSilverPerKg) => {
                 const gold24PerGram = spotGoldPerGram * INDIA_LANDED_MULTIPLIER;
