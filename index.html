@@ -308,10 +308,10 @@
                 <div>
                     <span class="text-amber-600 font-bold text-sm uppercase tracking-wider">Precious Metals</span>
                     <h2 class="text-3xl sm:text-4xl font-extrabold text-brand-900 mt-1">Gold & Silver Rates</h2>
-                    <p class="text-slate-600 text-sm mt-2">Reference IBJA Gold & MCX Silver rates. <span class="bg-amber-100 text-amber-800 font-semibold px-2 py-0.5 rounded text-xs">Demo Preview</span></p>
+                    <p class="text-slate-600 text-sm mt-2">Real-time spot rates in INR. <span id="rates-data-badge" class="bg-emerald-100 text-emerald-800 font-semibold px-2 py-0.5 rounded text-xs">Loading Live Rates...</span></p>
                 </div>
-                <p class="text-xs text-slate-500 flex items-center gap-2">
-                    <i class="fa-regular fa-clock"></i> Last updated: 22 Dec 2026
+                <p id="rates-updated-time" class="text-xs text-slate-500 flex items-center gap-2">
+                    <i class="fa-regular fa-clock"></i> Fetching latest rates...
                 </p>
             </div>
 
@@ -321,13 +321,11 @@
                     <div class="flex justify-between items-start mb-4">
                         <div>
                             <span class="text-xs font-bold uppercase tracking-wider text-amber-700">24K Gold (999)</span>
-                            <h3 class="text-3xl font-extrabold text-slate-900 mt-1">₹7,850 <span class="text-sm font-medium text-slate-500">/g</span></h3>
+                            <h3 class="text-3xl font-extrabold text-slate-900 mt-1"><span id="gold24-gram">Loading...</span> <span class="text-sm font-medium text-slate-500">/g</span></h3>
                         </div>
-                        <span class="inline-flex items-center gap-1 bg-green-100 text-green-700 text-xs font-bold px-2.5 py-1 rounded-full">
-                            <i class="fa-solid fa-caret-up"></i> +₹33 (+0.42%)
-                        </span>
+                        <span class="inline-flex items-center gap-1 bg-emerald-100 text-emerald-700 text-xs font-bold px-2.5 py-1 rounded-full">Live</span>
                     </div>
-                    <p class="text-sm text-slate-600 border-t border-amber-100 pt-3">10 grams: <strong class="text-slate-900">₹78,500</strong> <span class="text-xs text-green-600 font-semibold">(+₹330 today)</span></p>
+                    <p class="text-sm text-slate-600 border-t border-amber-100 pt-3">10 grams: <strong id="gold24-10g" class="text-slate-900">—</strong></p>
                 </div>
 
                 <!-- 22K Gold -->
@@ -335,27 +333,23 @@
                     <div class="flex justify-between items-start mb-4">
                         <div>
                             <span class="text-xs font-bold uppercase tracking-wider text-yellow-700">22K Gold (916)</span>
-                            <h3 class="text-3xl font-extrabold text-slate-900 mt-1">₹7,196 <span class="text-sm font-medium text-slate-500">/g</span></h3>
+                            <h3 class="text-3xl font-extrabold text-slate-900 mt-1"><span id="gold22-gram">Loading...</span> <span class="text-sm font-medium text-slate-500">/g</span></h3>
                         </div>
-                        <span class="inline-flex items-center gap-1 bg-green-100 text-green-700 text-xs font-bold px-2.5 py-1 rounded-full">
-                            <i class="fa-solid fa-caret-up"></i> +₹27 (+0.38%)
-                        </span>
+                        <span class="inline-flex items-center gap-1 bg-emerald-100 text-emerald-700 text-xs font-bold px-2.5 py-1 rounded-full">Live</span>
                     </div>
-                    <p class="text-sm text-slate-600 border-t border-yellow-100 pt-3">10 grams: <strong class="text-slate-900">₹71,960</strong> <span class="text-xs text-green-600 font-semibold">(+₹270 today)</span></p>
+                    <p class="text-sm text-slate-600 border-t border-yellow-100 pt-3">10 grams: <strong id="gold22-10g" class="text-slate-900">—</strong></p>
                 </div>
 
                 <!-- Silver -->
                 <div class="rounded-3xl p-6 bg-gradient-to-br from-slate-100 to-white border border-slate-200 shadow-sm">
                     <div class="flex justify-between items-start mb-4">
                         <div>
-                            <span class="text-xs font-bold uppercase tracking-wider text-slate-600">Silver (MCX)</span>
-                            <h3 class="text-3xl font-extrabold text-slate-900 mt-1">₹92,400 <span class="text-sm font-medium text-slate-500">/kg</span></h3>
+                            <span class="text-xs font-bold uppercase tracking-wider text-slate-600">Silver (Live INR)</span>
+                            <h3 class="text-3xl font-extrabold text-slate-900 mt-1"><span id="silver-kg">Loading...</span> <span class="text-sm font-medium text-slate-500">/kg</span></h3>
                         </div>
-                        <span class="inline-flex items-center gap-1 bg-red-100 text-red-700 text-xs font-bold px-2.5 py-1 rounded-full">
-                            <i class="fa-solid fa-caret-down"></i> -₹140 (-0.15%)
-                        </span>
+                        <span class="inline-flex items-center gap-1 bg-emerald-100 text-emerald-700 text-xs font-bold px-2.5 py-1 rounded-full">Live</span>
                     </div>
-                    <p class="text-sm text-slate-600 border-t border-slate-200 pt-3">10 grams: <strong class="text-slate-900">₹924</strong> <span class="text-xs text-red-600 font-semibold">(-₹1.40 today)</span></p>
+                    <p class="text-sm text-slate-600 border-t border-slate-200 pt-3">10 grams: <strong id="silver-10g" class="text-slate-900">—</strong></p>
                 </div>
             </div>
         </div>
@@ -735,6 +729,20 @@
 
                 <!-- Active SIP Holdings -->
                 <div class="space-y-3">
+                    <div class="flex justify-between items-center p-3.5 bg-slate-50 rounded-xl border border-slate-200">
+                        <div>
+                            <p class="font-bold text-slate-900 text-sm">Parag Parikh Flexi Cap Fund</p>
+                            <p class="text-xs text-slate-500">SIP: ₹5,000/mo</p>
+                        </div>
+                        <span class="text-sm font-bold text-emerald-600">+22.4%</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const WHATSAPP_NUMBER = "919828120538";
         // Live Mutual Fund Scheme Codes (AMFI via MFAPI.in - Regular Growth Plans)
         const trackedFunds = [
             { code: "122640", name: "Parag Parikh Flexi Cap Fund", cat: "Equity", risk: "Very High" },
@@ -1020,10 +1028,53 @@
         }
 
         // Initialize on load
+                async function fetchLiveMetalRates() {
+            const badge = document.getElementById('rates-data-badge');
+            const updatedEl = document.getElementById('rates-updated-time');
+            const TROY_OZ_TO_GRAM = 31.1034768;
+
+            const renderRates = (gold24PerGram, silverPerKg) => {
+                document.getElementById('gold24-gram').textContent = '₹' + Math.round(gold24PerGram).toLocaleString('en-IN');
+                document.getElementById('gold24-10g').textContent = '₹' + Math.round(gold24PerGram * 10).toLocaleString('en-IN');
+                document.getElementById('gold22-gram').textContent = '₹' + Math.round(gold24PerGram * (22 / 24)).toLocaleString('en-IN');
+                document.getElementById('gold22-10g').textContent = '₹' + Math.round(gold24PerGram * (22 / 24) * 10).toLocaleString('en-IN');
+                document.getElementById('silver-kg').textContent = '₹' + Math.round(silverPerKg).toLocaleString('en-IN');
+                document.getElementById('silver-10g').textContent = '₹' + Math.round(silverPerKg / 100).toLocaleString('en-IN');
+
+                const now = new Date().toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit' });
+                if (badge) badge.textContent = "Live Market Data";
+                if (updatedEl) updatedEl.innerHTML = `<i class="fa-regular fa-clock"></i> Last updated: ${now} IST`;
+            };
+
+            try {
+                const [goldRes, silverRes, fxRes] = await Promise.all([
+                    fetch('https://api.gold-api.com/price/XAU', { cache: 'no-store' }),
+                    fetch('https://api.gold-api.com/price/XAG', { cache: 'no-store' }),
+                    fetch('https://open.er-api.com/v6/latest/USD', { cache: 'no-store' })
+                ]);
+                const goldData = await goldRes.json();
+                const silverData = await silverRes.json();
+                const fxData = await fxRes.json();
+                const usdToInr = fxData?.rates?.INR;
+
+                if (goldData?.price && silverData?.price && usdToInr) {
+                    renderRates(
+                        (goldData.price * usdToInr) / TROY_OZ_TO_GRAM,
+                        ((silverData.price * usdToInr) / TROY_OZ_TO_GRAM) * 1000
+                    );
+                    return;
+                }
+                throw new Error('Primary feed incomplete');
+            } catch (err) {
+                console.error('Failed to fetch live Gold & Silver rates:', err);
+                if (badge) badge.textContent = "Live Data Unavailable";
+            }
+        }
         window.onload = function() {
             calculateSIP();
             renderFunds();
             fetchLiveFundNAVs();
+            fetchLiveMetalRates();
 
             document.getElementById('fund-search').addEventListener('input', renderFunds);
             document.querySelectorAll('.fund-filter-btn').forEach(btn => {
