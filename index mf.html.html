@@ -1,0 +1,1042 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Opera Wealth | Mutual Funds & Wealth Management</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            50: '#eff6ff',
+                            100: '#dbeafe',
+                            600: '#1d4ed8',
+                            700: '#1e40af',
+                            900: '#0f172a',
+                        },
+                        gold: {
+                            400: '#fbbf24',
+                            500: '#f59e0b',
+                            600: '#d97706',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Custom animations for WhatsApp pulse */
+        @keyframes pulse-green {
+            0% {
+                box-shadow: 0 0 0 0 rgba(34, 197, 94, 0.7);
+            }
+            70% {
+                box-shadow: 0 0 0 15px rgba(34, 197, 94, 0);
+            }
+            100% {
+                box-shadow: 0 0 0 0 rgba(34, 197, 94, 0);
+            }
+        }
+        .whatsapp-pulse {
+            animation: pulse-green 2s infinite;
+        }
+        html, body {
+            overflow-x: hidden;
+        }
+        /* Custom Range Slider Styling */
+        input[type=range] {
+            -webkit-appearance: none;
+            appearance: none;
+            background: transparent;
+            cursor: pointer;
+        }
+        input[type=range]::-webkit-slider-runnable-track {
+            background: #e2e8f0;
+            height: 0.45rem;
+            border-radius: 0.5rem;
+        }
+        input[type=range]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            margin-top: -6px;
+            background-color: #1d4ed8;
+            height: 1.25rem;
+            width: 1.25rem;
+            border-radius: 50%;
+            border: 2px solid #ffffff;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 antialiased selection:bg-brand-600 selection:text-white">
+
+    <!-- ==================== NAVIGATION BAR ==================== -->
+    <header class="fixed w-full top-0 z-50 bg-white/95 backdrop-blur-md border-b border-slate-200 transition-all">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <!-- Logo -->
+                <a href="#" class="flex items-center space-x-3">
+                    <svg class="w-11 h-11 shrink-0" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Opera Wealth Logo">
+                        <circle cx="50" cy="50" r="34" stroke="#1d4ed8" stroke-width="14"/>
+                        <path d="M26 62 L38 42 L50 58 L62 34 L76 22" stroke="#facc15" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+                        <path d="M67 22 L76 22 L76 31" stroke="#facc15" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                    <div>
+                        <span class="text-xl font-extrabold tracking-tight text-brand-900 block leading-none">OPERA <span class="text-brand-600">WEALTH</span></span>
+                        <span class="text-[10px] font-semibold tracking-wider text-slate-500">“Wealth in Perfect Tune.”</span>
+                    </div>
+                </a>
+
+                <!-- Desktop Menu -->
+                <nav class="hidden md:flex items-center space-x-8 font-medium text-sm text-slate-600">
+                    <a href="#home" class="hover:text-brand-600 transition-colors">Home</a>
+                    <a href="#services" class="hover:text-brand-600 transition-colors">Services</a>
+                    <a href="#funds" class="hover:text-brand-600 transition-colors">Mutual Funds</a>
+                    <a href="#rates" class="hover:text-brand-600 transition-colors">Gold & Silver</a>
+                    <a href="#calculator" class="hover:text-brand-600 transition-colors">Calculators</a>
+                    <a href="#about" class="hover:text-brand-600 transition-colors">Why Us</a>
+                    <a href="#media" class="hover:text-brand-600 transition-colors">Reels & Podcasts</a>
+                </nav>
+
+                <!-- CTA Buttons -->
+                <div class="hidden md:flex items-center space-x-3">
+                    <button onclick="openAuthModal('login')" class="inline-flex items-center gap-2 border border-brand-600 text-brand-700 hover:bg-brand-50 px-4 py-2 rounded-full text-sm font-semibold transition-all">
+                        <i class="fa-solid fa-user-shield"></i>
+                        <span>Investor Login</span>
+                    </button>
+                    <a href="https://wa.me/919828120538?text=Hello%20Opera%20Wealth%2C%20I%20want%20to%20start%20investing%20in%20Mutual%20Funds." 
+                       target="_blank" 
+                       rel="noopener noreferrer"
+                       class="hidden">
+                    </a>
+                </div>
+
+                <!-- Mobile Menu Button -->
+                <button id="mobile-menu-btn" class="md:hidden p-2 rounded-lg text-slate-600 hover:bg-slate-100 focus:outline-none">
+                    <i class="fa-solid fa-bars text-xl"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Menu Dropdown -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white border-t border-slate-200 px-4 pt-2 pb-6 space-y-3 shadow-xl">
+            <a href="#home" class="block py-2 text-base font-medium text-slate-700 hover:text-brand-600">Home</a>
+            <a href="#services" class="block py-2 text-base font-medium text-slate-700 hover:text-brand-600">Services</a>
+            <a href="#funds" class="block py-2 text-base font-medium text-slate-700 hover:text-brand-600">Mutual Funds</a>
+            <a href="#rates" class="block py-2 text-base font-medium text-slate-700 hover:text-brand-600">Gold & Silver</a>
+            <a href="#calculator" class="block py-2 text-base font-medium text-slate-700 hover:text-brand-600">Calculators</a>
+            <a href="#about" class="block py-2 text-base font-medium text-slate-700 hover:text-brand-600">Why Us</a>
+            <a href="#media" class="block py-2 text-base font-medium text-slate-700 hover:text-brand-600">Reels & Podcasts</a>
+            <button onclick="openAuthModal('login')" class="flex items-center justify-center gap-2 w-full border border-brand-600 text-brand-700 px-5 py-3 rounded-xl font-semibold mt-2">
+                <i class="fa-solid fa-user-shield"></i>
+                Investor Login
+            </button>
+        </div>
+    </header>
+
+    <!-- ==================== HERO SECTION ==================== -->
+    <section id="home" class="pt-28 pb-16 md:pt-36 md:pb-24 bg-gradient-to-br from-brand-900 via-slate-900 to-brand-700 text-white relative overflow-hidden">
+        <!-- Decorative Background Elements -->
+        <div class="absolute top-0 right-0 -mr-20 -mt-20 w-96 h-96 rounded-full bg-brand-600/20 blur-3xl"></div>
+        <div class="absolute bottom-0 left-0 -ml-20 -mb-20 w-80 h-80 rounded-full bg-gold-500/10 blur-3xl"></div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                <!-- Hero Content -->
+                <div class="lg:col-span-7 text-center lg:text-left">
+                    <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-white/10 border border-white/20 text-gold-400 text-xs font-semibold tracking-wide uppercase mb-6">
+                        <i class="fa-solid fa-shield-halved"></i>
+                        <span>AMFI Registered Mutual Fund Distributor</span>
+                    </div>
+                    <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold leading-tight mb-6">
+                        Grow Your Wealth with <span class="text-transparent bg-clip-text bg-gradient-to-r from-gold-400 to-amber-200">Opera Wealth</span>
+                    </h1>
+                    <p class="text-lg sm:text-xl text-slate-300 mb-8 max-w-2xl mx-auto lg:mx-0">
+                        Smart Mutual Fund investments, tailored SIP plans, and tax-saving strategies designed to help you achieve your financial freedom with confidence.
+                    </p>
+                    <div class="flex justify-center lg:justify-start">
+                        <div class="inline-flex items-start gap-3 bg-white/10 backdrop-blur-sm border border-gold-400/30 rounded-2xl px-5 py-4 max-w-xl text-left shadow-lg">
+                            <i class="fa-solid fa-quote-left text-gold-400 text-xl mt-0.5 shrink-0"></i>
+                            <p class="text-sm sm:text-base text-slate-100 italic leading-relaxed">
+                                “Don’t wait to invest. <span class="text-gold-400 font-semibold not-italic">Invest, and then wait.</span> Small, disciplined SIPs today create lasting wealth tomorrow.”
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Trust Stats -->
+                    <div class="grid grid-cols-3 gap-3 sm:gap-6 mt-12 pt-8 border-t border-white/15">
+                        <div>
+                            <p class="text-xl sm:text-3xl font-extrabold text-white">500+</p>
+                            <p class="text-[11px] sm:text-sm text-slate-300">Happy Families</p>
+                        </div>
+                        <div>
+                            <p class="text-xl sm:text-3xl font-extrabold text-gold-400">₹50Cr+</p>
+                            <p class="text-[11px] sm:text-sm text-slate-300">Assets Managed</p>
+                        </div>
+                        <div>
+                            <p class="text-xl sm:text-3xl font-extrabold text-white">100%</p>
+                            <p class="text-[11px] sm:text-sm text-slate-300">Paperless Process</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Hero Right Card -->
+                <div class="lg:col-span-5">
+                    <div class="bg-white/10 backdrop-blur-lg border border-white/20 rounded-3xl p-6 sm:p-8 shadow-2xl">
+                        <div class="flex items-center justify-between mb-6">
+                            <div>
+                                <p class="text-xs uppercase tracking-wider text-slate-300">Power of Compounding</p>
+                                <h3 class="text-xl font-bold text-white">Start Early, Grow Big</h3>
+                            </div>
+                            <div class="w-12 h-12 rounded-full bg-gold-500/20 flex items-center justify-center text-gold-400">
+                                <i class="fa-solid fa-arrow-trend-up text-xl"></i>
+                            </div>
+                        </div>
+                        <div class="space-y-4">
+                            <div class="bg-white/10 rounded-2xl p-4 flex justify-between items-center">
+                                <div>
+                                    <p class="text-xs text-slate-300">Monthly SIP</p>
+                                    <p class="text-lg font-bold">₹10,000 / mo</p>
+                                </div>
+                                <span class="text-xs bg-brand-600/80 px-3 py-1 rounded-full">15 Years</span>
+                            </div>
+                            <div class="bg-white/10 rounded-2xl p-4 flex justify-between items-center">
+                                <div>
+                                    <p class="text-xs text-slate-300">Total Invested</p>
+                                    <p class="text-lg font-bold">₹18,00,000</p>
+                                </div>
+                                <span class="text-xs text-slate-300">@12% Est. Return</span>
+                            </div>
+                            <div class="bg-gradient-to-r from-green-500/20 to-emerald-500/20 border border-green-400/30 rounded-2xl p-4 flex justify-between items-center">
+                                <div>
+                                    <p class="text-xs text-green-300 font-semibold">Estimated Value</p>
+                                    <p class="text-2xl font-extrabold text-green-400">₹50,45,760</p>
+                                </div>
+                                <i class="fa-solid fa-sack-dollar text-3xl text-green-400/80"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== SERVICES SECTION ==================== -->
+    <section id="services" class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-16">
+                <span class="text-brand-600 font-bold text-sm uppercase tracking-wider">Our Solutions</span>
+                <h2 class="text-3xl sm:text-4xl font-extrabold text-brand-900 mt-2 mb-4">Tailored Investment Services</h2>
+                <p class="text-slate-600">Whether you are planning for your child's education, retirement, or wealth creation, Opera Wealth has the right mutual fund strategy for you.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Service 1 -->
+                <div class="p-8 rounded-3xl bg-slate-50 border border-slate-100 hover:border-brand-600/30 hover:shadow-xl transition-all group">
+                    <div class="w-14 h-14 rounded-2xl bg-brand-100 text-brand-600 flex items-center justify-center text-2xl mb-6 group-hover:bg-brand-600 group-hover:text-white transition-colors">
+                        <i class="fa-solid fa-seedling"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-brand-900 mb-3">SIP & Lumpsum Mutual Funds</h3>
+                    <p class="text-slate-600 text-sm leading-relaxed">Build long-term wealth through disciplined monthly SIPs or one-time lumpsum investments in top-performing Equity, Debt, and Hybrid funds.</p>
+                </div>
+
+                <!-- Service 2 -->
+                <div class="p-8 rounded-3xl bg-slate-50 border border-slate-100 hover:border-brand-600/30 hover:shadow-xl transition-all group">
+                    <div class="w-14 h-14 rounded-2xl bg-amber-100 text-amber-600 flex items-center justify-center text-2xl mb-6 group-hover:bg-amber-500 group-hover:text-white transition-colors">
+                        <i class="fa-solid fa-file-invoice-dollar"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-brand-900 mb-3">Tax Saving (ELSS)</h3>
+                    <p class="text-slate-600 text-sm leading-relaxed">Save up to ₹46,800 in taxes annually under Section 80C while generating inflation-beating returns with the shortest lock-in period of 3 years.</p>
+                </div>
+
+                <!-- Service 3 -->
+                <div class="p-8 rounded-3xl bg-slate-50 border border-slate-100 hover:border-brand-600/30 hover:shadow-xl transition-all group">
+                    <div class="w-14 h-14 rounded-2xl bg-emerald-100 text-emerald-600 flex items-center justify-center text-2xl mb-6 group-hover:bg-emerald-600 group-hover:text-white transition-colors">
+                        <i class="fa-solid fa-graduation-cap"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-brand-900 mb-3">Goal-Based Planning</h3>
+                    <p class="text-slate-600 text-sm leading-relaxed">Dedicated portfolios customized for your life milestones including Child's Higher Education, Dream Home, and Retirement Planning.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== MUTUAL FUNDS EXPLORER (/funds) ==================== -->
+    <section id="funds" class="py-20 bg-slate-50 border-t border-slate-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row md:items-end justify-between mb-10 gap-4">
+                <div>
+                    <span class="text-brand-600 font-bold text-sm uppercase tracking-wider">Explore Schemes</span>
+                    <h2 class="text-3xl sm:text-4xl font-extrabold text-brand-900 mt-1">Mutual Funds & Daily NAV</h2>
+                    <p class="text-slate-600 text-sm mt-2">Search Regular Growth plans by category. <span id="fund-data-badge" class="bg-emerald-100 text-emerald-800 font-semibold px-2 py-0.5 rounded text-xs">Loading Live AMFI Data...</span></p>
+                </div>
+                <div class="flex flex-wrap gap-2">
+                    <input type="text" id="fund-search" placeholder="Search fund name..." class="px-4 py-2.5 rounded-xl border border-slate-300 bg-white text-sm focus:outline-none focus:border-brand-600 w-full sm:w-64">
+                </div>
+            </div>
+
+            <!-- Category Filter Pills -->
+            <div class="flex flex-wrap gap-2 mb-8" id="fund-filters">
+                <button data-cat="All" class="fund-filter-btn px-5 py-2 rounded-full text-sm font-semibold bg-brand-600 text-white shadow-sm transition-all">All</button>
+                <button data-cat="Equity" class="fund-filter-btn px-5 py-2 rounded-full text-sm font-semibold bg-white border border-slate-200 text-slate-700 hover:bg-slate-100 transition-all">Equity</button>
+                <button data-cat="Debt" class="fund-filter-btn px-5 py-2 rounded-full text-sm font-semibold bg-white border border-slate-200 text-slate-700 hover:bg-slate-100 transition-all">Debt</button>
+                <button data-cat="Hybrid" class="fund-filter-btn px-5 py-2 rounded-full text-sm font-semibold bg-white border border-slate-200 text-slate-700 hover:bg-slate-100 transition-all">Hybrid</button>
+            </div>
+
+            <!-- Fund Cards Grid -->
+            <div id="fund-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Populated dynamically by JS -->
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== GOLD & SILVER RATES (/rates) ==================== -->
+    <section id="rates" class="py-20 bg-white border-t border-slate-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row md:items-end justify-between mb-10 gap-4">
+                <div>
+                    <span class="text-amber-600 font-bold text-sm uppercase tracking-wider">Precious Metals</span>
+                    <h2 class="text-3xl sm:text-4xl font-extrabold text-brand-900 mt-1">Gold & Silver Rates</h2>
+                    <p class="text-slate-600 text-sm mt-2">Reference IBJA Gold & MCX Silver rates. <span class="bg-amber-100 text-amber-800 font-semibold px-2 py-0.5 rounded text-xs">Demo Preview</span></p>
+                </div>
+                <p class="text-xs text-slate-500 flex items-center gap-2">
+                    <i class="fa-regular fa-clock"></i> Last updated: 22 Dec 2026
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <!-- 24K Gold -->
+                <div class="rounded-3xl p-6 bg-gradient-to-br from-amber-50 to-white border border-amber-200 shadow-sm">
+                    <div class="flex justify-between items-start mb-4">
+                        <div>
+                            <span class="text-xs font-bold uppercase tracking-wider text-amber-700">24K Gold (999)</span>
+                            <h3 class="text-3xl font-extrabold text-slate-900 mt-1">₹7,850 <span class="text-sm font-medium text-slate-500">/g</span></h3>
+                        </div>
+                        <span class="inline-flex items-center gap-1 bg-green-100 text-green-700 text-xs font-bold px-2.5 py-1 rounded-full">
+                            <i class="fa-solid fa-caret-up"></i> +₹33 (+0.42%)
+                        </span>
+                    </div>
+                    <p class="text-sm text-slate-600 border-t border-amber-100 pt-3">10 grams: <strong class="text-slate-900">₹78,500</strong> <span class="text-xs text-green-600 font-semibold">(+₹330 today)</span></p>
+                </div>
+
+                <!-- 22K Gold -->
+                <div class="rounded-3xl p-6 bg-gradient-to-br from-yellow-50 to-white border border-yellow-200 shadow-sm">
+                    <div class="flex justify-between items-start mb-4">
+                        <div>
+                            <span class="text-xs font-bold uppercase tracking-wider text-yellow-700">22K Gold (916)</span>
+                            <h3 class="text-3xl font-extrabold text-slate-900 mt-1">₹7,196 <span class="text-sm font-medium text-slate-500">/g</span></h3>
+                        </div>
+                        <span class="inline-flex items-center gap-1 bg-green-100 text-green-700 text-xs font-bold px-2.5 py-1 rounded-full">
+                            <i class="fa-solid fa-caret-up"></i> +₹27 (+0.38%)
+                        </span>
+                    </div>
+                    <p class="text-sm text-slate-600 border-t border-yellow-100 pt-3">10 grams: <strong class="text-slate-900">₹71,960</strong> <span class="text-xs text-green-600 font-semibold">(+₹270 today)</span></p>
+                </div>
+
+                <!-- Silver -->
+                <div class="rounded-3xl p-6 bg-gradient-to-br from-slate-100 to-white border border-slate-200 shadow-sm">
+                    <div class="flex justify-between items-start mb-4">
+                        <div>
+                            <span class="text-xs font-bold uppercase tracking-wider text-slate-600">Silver (MCX)</span>
+                            <h3 class="text-3xl font-extrabold text-slate-900 mt-1">₹92,400 <span class="text-sm font-medium text-slate-500">/kg</span></h3>
+                        </div>
+                        <span class="inline-flex items-center gap-1 bg-red-100 text-red-700 text-xs font-bold px-2.5 py-1 rounded-full">
+                            <i class="fa-solid fa-caret-down"></i> -₹140 (-0.15%)
+                        </span>
+                    </div>
+                    <p class="text-sm text-slate-600 border-t border-slate-200 pt-3">10 grams: <strong class="text-slate-900">₹924</strong> <span class="text-xs text-red-600 font-semibold">(-₹1.40 today)</span></p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== INTERACTIVE SIP & LUMPSUM CALCULATOR ==================== -->
+    <section id="calculator" class="py-20 bg-slate-100">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-10">
+                <span class="text-brand-600 font-bold text-sm uppercase tracking-wider">Plan Your Future</span>
+                <h2 class="text-3xl sm:text-4xl font-extrabold text-brand-900 mt-2">SIP & Lumpsum Calculators</h2>
+                <p class="text-slate-600 mt-2 text-sm">Estimates are illustrative, not guaranteed. Taxes, exit load, and inflation are excluded.</p>
+            </div>
+
+            <!-- Tabs -->
+            <div class="flex justify-center mb-6">
+                <div class="inline-flex bg-white p-1.5 rounded-2xl border border-slate-200 shadow-sm">
+                    <button id="tab-sip" onclick="switchCalcTab('sip')" class="px-6 py-2.5 rounded-xl text-sm font-bold bg-brand-600 text-white transition-all">SIP Calculator</button>
+                    <button id="tab-lump" onclick="switchCalcTab('lump')" class="px-6 py-2.5 rounded-xl text-sm font-bold text-slate-600 hover:text-brand-900 transition-all">Lumpsum Calculator</button>
+                </div>
+            </div>
+
+            <div class="bg-white rounded-3xl shadow-xl border border-slate-200 p-6 sm:p-10">
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-10 items-center">
+                    <!-- Sliders -->
+                    <div class="space-y-8">
+                        <!-- Investment Amount -->
+                        <div>
+                            <div class="flex justify-between items-center mb-3">
+                                <label id="calc-amount-label" class="font-semibold text-slate-700">Monthly Investment</label>
+                                <span id="sip-amount-display" class="bg-brand-50 text-brand-700 font-bold px-4 py-1 rounded-lg">₹10,000</span>
+                            </div>
+                            <input type="range" id="sip-amount" min="500" max="100000" step="500" value="10000" class="w-full">
+                        </div>
+
+                        <!-- Expected Return Rate -->
+                        <div>
+                            <div class="flex justify-between items-center mb-3">
+                                <label class="font-semibold text-slate-700">Expected Return Rate (p.a.)</label>
+                                <span id="sip-rate-display" class="bg-brand-50 text-brand-700 font-bold px-4 py-1 rounded-lg">12%</span>
+                            </div>
+                            <input type="range" id="sip-rate" min="1" max="30" step="0.5" value="12" class="w-full">
+                        </div>
+
+                        <!-- Time Period -->
+                        <div>
+                            <div class="flex justify-between items-center mb-3">
+                                <label class="font-semibold text-slate-700">Time Period</label>
+                                <span id="sip-years-display" class="bg-brand-50 text-brand-700 font-bold px-4 py-1 rounded-lg">10 Years</span>
+                            </div>
+                            <input type="range" id="sip-years" min="1" max="40" step="1" value="10" class="w-full">
+                        </div>
+                    </div>
+
+                    <!-- Results -->
+                    <div class="bg-slate-50 rounded-2xl p-6 sm:p-8 border border-slate-200 space-y-6">
+                        <div class="flex justify-between items-center border-b border-slate-200 pb-4">
+                            <span class="text-slate-600 font-medium">Invested Amount</span>
+                            <span id="total-invested" class="text-xl font-bold text-slate-900">₹12,00,000</span>
+                        </div>
+                        <div class="flex justify-between items-center border-b border-slate-200 pb-4">
+                            <span class="text-slate-600 font-medium">Est. Returns</span>
+                            <span id="est-returns" class="text-xl font-bold text-emerald-600">₹11,23,391</span>
+                        </div>
+                        <div class="flex justify-between items-center">
+                            <span class="text-slate-800 font-bold text-lg">Total Value</span>
+                            <span id="total-value" class="text-2xl sm:text-3xl font-extrabold text-brand-600">₹23,23,391</span>
+                        </div>
+                        <a id="whatsapp-calc-btn" href="#about" class="mt-4 w-full flex items-center justify-center gap-2 bg-brand-600 hover:bg-brand-700 text-white py-3.5 rounded-xl font-bold shadow-md transition-all">
+                            Get Started With This Plan
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== ABOUT / WHY CHOOSE US ==================== -->
+    <section id="about" class="py-20 bg-white">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <span class="text-brand-600 font-bold text-sm uppercase tracking-wider">Why Opera Wealth?</span>
+            <h2 class="text-3xl sm:text-4xl font-extrabold text-brand-900 mt-2 mb-6">Your Trusted Partner in Financial Growth</h2>
+            <p class="text-slate-600 mb-8 leading-relaxed">
+                At Opera Wealth, we believe wealth creation is not about timing the market—it's about time in the market with the right guidance. We offer unbiased, research-backed mutual fund recommendations tailored strictly to your risk profile.
+            </p>
+            <ul class="grid grid-cols-1 sm:grid-cols-3 gap-4 text-left">
+                <li class="flex items-start gap-3 bg-slate-50 border border-slate-100 rounded-2xl p-4">
+                    <i class="fa-solid fa-circle-check text-green-500 mt-1"></i>
+                    <span class="text-slate-700 font-medium text-sm">Zero Hidden Charges – Transparent & Ethical Advisory</span>
+                </li>
+                <li class="flex items-start gap-3 bg-slate-50 border border-slate-100 rounded-2xl p-4">
+                    <i class="fa-solid fa-circle-check text-green-500 mt-1"></i>
+                    <span class="text-slate-700 font-medium text-sm">Regular Portfolio Review & Rebalancing</span>
+                </li>
+                <li class="flex items-start gap-3 bg-slate-50 border border-slate-100 rounded-2xl p-4">
+                    <i class="fa-solid fa-circle-check text-green-500 mt-1"></i>
+                    <span class="text-slate-700 font-medium text-sm">Dedicated WhatsApp & Phone Support</span>
+                </li>
+            </ul>
+        </div>
+    </section>
+
+    <!-- ==================== REELS & PODCASTS SECTION ==================== -->
+    <section id="media" class="py-20 bg-slate-50 border-t border-slate-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-12">
+                <span class="text-brand-600 font-bold text-sm uppercase tracking-wider">Learn With Opera Wealth</span>
+                <h2 class="text-3xl sm:text-4xl font-extrabold text-brand-900 mt-2 mb-3">Reels & Podcasts</h2>
+                <p class="text-slate-600 text-sm">Short financial insights, market updates, and wealth-building podcasts. Replace the placeholder links with your real Instagram Reels / YouTube / Spotify URLs.</p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+                <!-- Reels Column -->
+                <div class="lg:col-span-7">
+                    <h3 class="text-xl font-bold text-brand-900 mb-4 flex items-center gap-2">
+                        <i class="fa-solid fa-clapperboard text-brand-600"></i> Latest Reels
+                    </h3>
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                        <!-- Reel 1 (Real Instagram Embed) -->
+                        <div class="bg-white rounded-2xl overflow-hidden shadow-md border border-slate-200 aspect-[9/14] relative">
+                            <iframe 
+                                src="https://www.instagram.com/reel/DBQwlodOVni/embed/" 
+                                class="w-full h-full border-0" 
+                                allowfullscreen 
+                                loading="lazy"
+                                title="Opera Wealth Instagram Reel">
+                            </iframe>
+                        </div>
+                        <!-- Reel 2 (Real Instagram Embed) -->
+                        <div class="bg-white rounded-2xl overflow-hidden shadow-md border border-slate-200 aspect-[9/14] relative">
+                            <iframe 
+                                src="https://www.instagram.com/reel/DXWnGh5CL8H/embed/" 
+                                class="w-full h-full border-0" 
+                                allowfullscreen 
+                                loading="lazy"
+                                title="Opera Wealth Instagram Reel 2">
+                            </iframe>
+                        </div>
+                        <!-- Reel 3 (Real Instagram Embed) -->
+                        <div class="bg-white rounded-2xl overflow-hidden shadow-md border border-slate-200 aspect-[9/14] relative">
+                            <iframe 
+                                src="https://www.instagram.com/reel/DNU661jS0rh/embed/" 
+                                class="w-full h-full border-0" 
+                                allowfullscreen 
+                                loading="lazy"
+                                title="Opera Wealth Instagram Reel 3">
+                            </iframe>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Podcasts Column -->
+                <div class="lg:col-span-5">
+                    <h3 class="text-xl font-bold text-brand-900 mb-4 flex items-center gap-2">
+                        <i class="fa-solid fa-podcast text-brand-600"></i> Podcasts
+                    </h3>
+                    <div class="space-y-4">
+                        <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm flex items-center gap-4">
+                            <div class="w-12 h-12 shrink-0 rounded-xl bg-brand-100 text-brand-600 flex items-center justify-center text-xl">
+                                <i class="fa-solid fa-headphones"></i>
+                            </div>
+                            <div class="min-w-0 flex-1">
+                                <span class="text-[10px] font-bold uppercase text-brand-600">Ep 01 • 18 min</span>
+                                <h4 class="font-bold text-slate-900 text-sm truncate">How Compounding Builds Crorepati Portfolios</h4>
+                                <p class="text-xs text-slate-500">Opera Wealth Show</p>
+                            </div>
+                        </div>
+                        <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm flex items-center gap-4">
+                            <div class="w-12 h-12 shrink-0 rounded-xl bg-amber-100 text-amber-600 flex items-center justify-center text-xl">
+                                <i class="fa-solid fa-headphones"></i>
+                            </div>
+                            <div class="min-w-0 flex-1">
+                                <span class="text-[10px] font-bold uppercase text-amber-600">Ep 02 • 22 min</span>
+                                <h4 class="font-bold text-slate-900 text-sm truncate">Handling Market Crashes Without Panic</h4>
+                                <p class="text-xs text-slate-500">Opera Wealth Show</p>
+                            </div>
+                        </div>
+                        <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm flex items-center gap-4">
+                            <div class="w-12 h-12 shrink-0 rounded-xl bg-emerald-100 text-emerald-600 flex items-center justify-center text-xl">
+                                <i class="fa-solid fa-headphones"></i>
+                            </div>
+                            <div class="min-w-0 flex-1">
+                                <span class="text-[10px] font-bold uppercase text-emerald-600">Ep 03 • 15 min</span>
+                                <h4 class="font-bold text-slate-900 text-sm truncate">Retirement Planning in Your 30s</h4>
+                                <p class="text-xs text-slate-500">Opera Wealth Show</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== FOOTER ==================== -->
+    <footer id="contact" class="bg-slate-900 text-slate-300 py-14 border-t border-slate-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-10 pb-10 border-b border-slate-800">
+                <div>
+                    <h4 class="text-xl font-extrabold text-white mb-2">OPERA <span class="text-gold-400">WEALTH</span></h4>
+                    <p class="text-xs font-semibold text-gold-400 mb-3">“Wealth in Perfect Tune.”</p>
+                    <p class="text-sm text-slate-400 leading-relaxed">
+                        AMFI-Registered Mutual Fund Distributor — empowering individuals and families to achieve financial freedom through smart, disciplined mutual fund investments.
+                    </p>
+                </div>
+                <div>
+                    <h4 class="text-white font-bold mb-4">Quick Links</h4>
+                    <ul class="space-y-2 text-sm">
+                        <li><a href="#home" class="hover:text-white transition-colors">Home</a></li>
+                        <li><a href="#services" class="hover:text-white transition-colors">Services</a></li>
+                        <li><a href="#calculator" class="hover:text-white transition-colors">SIP Calculator</a></li>
+                        <li><a href="#about" class="hover:text-white transition-colors">Why Choose Us</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-white font-bold mb-4">Contact Us</h4>
+                    <ul class="space-y-3 text-sm">
+                        <li class="flex items-center gap-3">
+                            <i class="fa-solid fa-user text-gold-400"></i>
+                            <span class="font-semibold text-white">Manish Joshi</span>
+                        </li>
+                        <li class="flex items-center gap-3">
+                            <i class="fa-solid fa-phone text-gold-400"></i>
+                            <span>+91 98281 20538</span>
+                        </li>
+                        <li class="flex items-center gap-3">
+                            <i class="fa-solid fa-envelope text-gold-400"></i>
+                            <span>operawealth@gmail.com</span>
+                        </li>
+                        <li class="flex items-center gap-3">
+                            <i class="fa-solid fa-location-dot text-gold-400"></i>
+                            <span>Jaipur, Rajasthan, India</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            <div class="pt-8 text-center text-xs text-slate-500 space-y-2">
+                <p><strong>AMFI-Registered Mutual Fund Distributor</strong> | Manish Joshi | ARN: <span class="text-slate-300 font-semibold">[Replace with Your ARN Number]</span></p>
+                <p><strong>Disclaimer:</strong> Mutual Fund investments are subject to market risks, read all scheme related documents carefully. Past performance is not indicative of future returns.</p>
+                <p class="pt-1">
+                    <button onclick="openPrivacyModal()" class="text-slate-400 hover:text-white underline">Privacy Policy & DPDP Consent</button>
+                </p>
+                <p>&copy; 2026 Opera Wealth. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ==================== INVESTOR AUTH & DASHBOARD MODAL ==================== -->
+    <div id="auth-modal" class="hidden fixed inset-0 z-[60] bg-slate-900/70 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-white rounded-3xl shadow-2xl max-w-xl w-full p-6 sm:p-8 relative max-h-[90vh] overflow-y-auto">
+            <button onclick="closeAuthModal()" class="absolute top-4 right-4 w-9 h-9 rounded-full bg-slate-100 hover:bg-slate-200 flex items-center justify-center text-slate-600">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+
+            <!-- Login View -->
+            <div id="auth-login-view">
+                <div class="flex items-center gap-3 mb-6">
+                    <div class="w-10 h-10 rounded-xl bg-brand-100 text-brand-600 flex items-center justify-center">
+                        <i class="fa-solid fa-user-shield text-lg"></i>
+                    </div>
+                    <div>
+                        <h3 class="text-xl font-extrabold text-brand-900">Investor Portal</h3>
+                        <p class="text-xs text-slate-500">Demo preview of /login & /dashboard</p>
+                    </div>
+                </div>
+                <form onsubmit="handleDemoLogin(event)" class="space-y-4">
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 uppercase mb-1">Email Address</label>
+                        <input type="email" required value="investor@operawealth.in" class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:outline-none focus:border-brand-600 text-sm">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 uppercase mb-1">Password</label>
+                        <div class="relative">
+                            <input type="password" id="login-password" required value="••••••••" class="w-full px-4 py-3 pr-11 rounded-xl border border-slate-300 focus:outline-none focus:border-brand-600 text-sm">
+                            <button type="button" onclick="toggleLoginPassword()" aria-label="Toggle password visibility" class="absolute inset-y-0 right-0 px-3.5 flex items-center text-slate-400 hover:text-brand-600 transition-colors">
+                                <i id="login-password-eye" class="fa-solid fa-eye"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="flex items-center justify-between text-xs">
+                        <label class="inline-flex items-center gap-2 text-slate-600 cursor-pointer select-none">
+                            <input type="checkbox" id="remember-me" class="rounded border-slate-300 text-brand-600 focus:ring-brand-600">
+                            <span>Remember me</span>
+                        </label>
+                        <button type="button" onclick="openAuthModal('forgot')" class="text-brand-600 hover:text-brand-700 font-semibold">
+                            Forgot Password?
+                        </button>
+                    </div>
+                    <button type="submit" class="w-full bg-brand-600 hover:bg-brand-700 text-white font-bold py-3.5 rounded-xl transition-all shadow-md">
+                        Sign In to Dashboard
+                    </button>
+                </form>
+            </div>
+
+            <!-- Forgot Password View -->
+            <div id="auth-forgot-view" class="hidden">
+                <div class="flex items-center gap-3 mb-6">
+                    <div class="w-10 h-10 rounded-xl bg-amber-100 text-amber-600 flex items-center justify-center">
+                        <i class="fa-solid fa-key text-lg"></i>
+                    </div>
+                    <div>
+                        <h3 class="text-xl font-extrabold text-brand-900">Forgot Password</h3>
+                        <p class="text-xs text-slate-500">Enter your email to receive a one-time code (OTP)</p>
+                    </div>
+                </div>
+                <form onsubmit="handleForgotSubmit(event)" class="space-y-4">
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 uppercase mb-1">Registered Email</label>
+                        <input type="email" id="forgot-email" required placeholder="investor@operawealth.in" class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:outline-none focus:border-brand-600 text-sm">
+                    </div>
+                    <button type="submit" class="w-full bg-brand-600 hover:bg-brand-700 text-white font-bold py-3.5 rounded-xl transition-all shadow-md">
+                        Send OTP Code
+                    </button>
+                    <button type="button" onclick="openAuthModal('login')" class="w-full text-xs font-semibold text-slate-500 hover:text-brand-700 py-1">
+                        ← Back to Login
+                    </button>
+                </form>
+            </div>
+
+            <!-- Reset Password View -->
+            <div id="auth-reset-view" class="hidden">
+                <div class="flex items-center gap-3 mb-5">
+                    <div class="w-10 h-10 rounded-xl bg-emerald-100 text-emerald-600 flex items-center justify-center">
+                        <i class="fa-solid fa-lock-open text-lg"></i>
+                    </div>
+                    <div>
+                        <h3 class="text-xl font-extrabold text-brand-900">Reset Password</h3>
+                        <p class="text-xs text-slate-500">Verify OTP and set a new password</p>
+                    </div>
+                </div>
+                <div id="reset-msg" class="mb-4 text-xs bg-amber-50 border border-amber-200 text-amber-800 rounded-xl px-3.5 py-2.5"></div>
+                <form onsubmit="handleResetSubmit(event)" class="space-y-4">
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 uppercase mb-1">6-Digit OTP</label>
+                        <input type="text" id="reset-otp" required placeholder="123456" class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:outline-none focus:border-brand-600 text-sm tracking-widest font-mono">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 uppercase mb-1">New Password</label>
+                        <input type="password" id="reset-new-pass" required placeholder="Enter new password" class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:outline-none focus:border-brand-600 text-sm">
+                    </div>
+                    <button type="submit" class="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-3.5 rounded-xl transition-all shadow-md">
+                        Update Password
+                    </button>
+                    <button type="button" onclick="openAuthModal('login')" class="w-full text-xs font-semibold text-slate-500 hover:text-brand-700 py-1">
+                        ← Back to Login
+                    </button>
+                </form>
+            </div>
+
+            <!-- Dashboard View -->
+            <div id="auth-dashboard-view" class="hidden space-y-5">
+                <div class="flex items-center justify-between border-b border-slate-200 pb-4">
+                    <div>
+                        <span class="text-[11px] font-bold uppercase tracking-wider text-brand-600 bg-brand-50 px-2.5 py-1 rounded-full">Investor ID: OW100042</span>
+                        <h3 class="text-xl font-extrabold text-brand-900 mt-1.5">My SIP Portfolio</h3>
+                    </div>
+                    <button onclick="openAuthModal('login')" class="text-xs font-bold text-slate-500 hover:text-red-600 flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-slate-200">
+                        <i class="fa-solid fa-right-from-bracket"></i> Logout
+                    </button>
+                </div>
+
+                <!-- Summary Cards -->
+                <div class="grid grid-cols-3 gap-3">
+                    <div class="bg-slate-50 border border-slate-200 rounded-2xl p-3.5">
+                        <p class="text-[10px] uppercase font-bold text-slate-500">Invested</p>
+                        <p class="text-base sm:text-lg font-extrabold text-slate-900 mt-0.5">₹3,20,000</p>
+                    </div>
+                    <div class="bg-slate-50 border border-slate-200 rounded-2xl p-3.5">
+                        <p class="text-[10px] uppercase font-bold text-slate-500">Current Value</p>
+                        <p class="text-base sm:text-lg font-extrabold text-brand-600 mt-0.5">₹3,84,650</p>
+                    </div>
+                    <div class="bg-emerald-50 border border-emerald-200 rounded-2xl p-3.5">
+                        <p class="text-[10px] uppercase font-bold text-emerald-700">Total Return</p>
+                        <p class="text-base sm:text-lg font-extrabold text-emerald-600 mt-0.5">+₹64,650</p>
+                        <p class="text-[10px] font-bold text-emerald-700">+20.2%</p>
+                    </div>
+                </div>
+
+                <!-- Active SIP Holdings -->
+                <div class="space-y-3">
+        // Live Mutual Fund Scheme Codes (AMFI via MFAPI.in - Regular Growth Plans)
+        const trackedFunds = [
+            { code: "122640", name: "Parag Parikh Flexi Cap Fund", cat: "Equity", risk: "Very High" },
+            { code: "118989", name: "HDFC Mid-Cap Opportunities Fund", cat: "Equity", risk: "Very High" },
+            { code: "102885", name: "SBI Bluechip Fund", cat: "Equity", risk: "Very High" },
+            { code: "120503", name: "ICICI Prudential Balanced Advantage", cat: "Hybrid", risk: "High" },
+            { code: "100119", name: "HDFC Hybrid Equity Fund", cat: "Hybrid", risk: "Very High" },
+            { code: "101222", name: "Kotak Corporate Bond Fund", cat: "Debt", risk: "Moderate" }
+        ];
+
+        // Fallback data only if the browser is offline or API is temporarily unreachable
+        let liveFunds = trackedFunds.map(f => ({
+            ...f,
+            nav: "—",
+            date: "Fetching...",
+            isLive: false
+        }));
+
+        async function fetchLiveFundNAVs() {
+            const badge = document.getElementById('fund-data-badge');
+            try {
+                const results = await Promise.all(
+                    trackedFunds.map(async (fund) => {
+                        try {
+                            const res = await fetch(`https://api.mfapi.in/mf/${fund.code}/latest`);
+                            if (!res.ok) throw new Error('Network response was not ok');
+                            const json = await res.json();
+                            const latest = json.data && json.data[0];
+                            if (latest) {
+                                return {
+                                    ...fund,
+                                    name: json.meta?.scheme_name?.replace(/ - Regular Plan - Growth| - Growth/gi, '') || fund.name,
+                                    nav: parseFloat(latest.nav).toFixed(2),
+                                    date: latest.date,
+                                    isLive: true
+                                };
+                            }
+                        } catch (err) {
+                            console.warn(`Failed to fetch NAV for ${fund.name}:`, err);
+                        }
+                        return { ...fund, nav: "Unavailable", date: "Retry later", isLive: false };
+                    })
+                );
+
+                liveFunds = results;
+                const liveCount = results.filter(r => r.isLive).length;
+                if (badge) {
+                    if (liveCount > 0) {
+                        badge.className = "bg-emerald-100 text-emerald-800 font-semibold px-2 py-0.5 rounded text-xs";
+                        badge.innerHTML = `<i class="fa-solid fa-circle text-[7px] mr-1 animate-pulse"></i>Live AMFI Data (${liveCount}/${trackedFunds.length})`;
+                    } else {
+                        badge.className = "bg-red-100 text-red-700 font-semibold px-2 py-0.5 rounded text-xs";
+                        badge.textContent = "Live Data Unavailable";
+                    }
+                }
+                renderFunds();
+            } catch (error) {
+                console.error("Error fetching live AMFI NAVs:", error);
+                if (badge) {
+                    badge.className = "bg-red-100 text-red-700 font-semibold px-2 py-0.5 rounded text-xs";
+                    badge.textContent = "Live Data Unavailable";
+                }
+            }
+        }
+
+        let currentFundCat = "All";
+        let currentCalcMode = "sip";
+
+        function renderFunds() {
+            const searchEl = document.getElementById('fund-search');
+            const grid = document.getElementById('fund-grid');
+            if (!searchEl || !grid) return;
+
+            const query = searchEl.value.toLowerCase();
+            const filtered = liveFunds.filter(f => {
+                const matchesCat = currentFundCat === "All" || f.cat === currentFundCat;
+                const matchesQuery = f.name.toLowerCase().includes(query);
+                return matchesCat && matchesQuery;
+            });
+
+            if (filtered.length === 0) {
+                grid.innerHTML = `<div class="col-span-full text-center py-10 text-slate-500">No funds found matching your search.</div>`;
+                return;
+            }
+
+            grid.innerHTML = filtered.map(f => `
+                <div class="bg-white rounded-2xl p-6 border border-slate-200 hover:border-brand-600/40 hover:shadow-lg transition-all flex flex-col justify-between">
+                    <div>
+                        <div class="flex justify-between items-center mb-3">
+                            <span class="text-xs font-bold px-2.5 py-1 rounded-full ${f.cat === 'Equity' ? 'bg-blue-100 text-blue-700' : f.cat === 'Debt' ? 'bg-emerald-100 text-emerald-700' : 'bg-purple-100 text-purple-700'}">${f.cat}</span>
+                            <span class="text-[11px] font-medium text-slate-500">Risk: ${f.risk}</span>
+                        </div>
+                        <h3 class="font-bold text-slate-900 text-lg leading-snug mb-1">${f.name}</h3>
+                        <p class="text-xs text-slate-500 mb-4">Regular Plan • Growth</p>
+                    </div>
+                    <div class="flex items-end justify-between border-t border-slate-100 pt-4">
+                        <div>
+                            <p class="text-[11px] uppercase tracking-wider text-slate-500">Latest NAV</p>
+                            <p class="text-xl font-extrabold text-brand-900">${f.isLive ? '₹' + f.nav : f.nav}</p>
+                            <p class="text-[10px] text-slate-400">As of ${f.date}</p>
+                        </div>
+                        ${f.isLive ? '<span class="text-[10px] font-semibold text-emerald-600 bg-emerald-50 px-2 py-1 rounded-full">AMFI Live</span>' : ''}
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // Mobile Menu Toggle
+        const mobileBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        mobileBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+        // Close mobile menu when any navigation link is clicked
+        mobileMenu.querySelectorAll('a, button').forEach(item => {
+            item.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+            });
+        });
+
+        // Calculator Mode Switcher (SIP vs Lumpsum)
+        function switchCalcTab(mode) {
+            currentCalcMode = mode;
+            const tabSip = document.getElementById('tab-sip');
+            const tabLump = document.getElementById('tab-lump');
+            const label = document.getElementById('calc-amount-label');
+            const amountInput = document.getElementById('sip-amount');
+
+            if (mode === 'sip') {
+                tabSip.className = "px-6 py-2.5 rounded-xl text-sm font-bold bg-brand-600 text-white transition-all";
+                tabLump.className = "px-6 py-2.5 rounded-xl text-sm font-bold text-slate-600 hover:text-brand-900 transition-all";
+                label.textContent = "Monthly Investment";
+                amountInput.min = 500;
+                amountInput.max = 100000;
+                amountInput.step = 500;
+                amountInput.value = 10000;
+            } else {
+                tabLump.className = "px-6 py-2.5 rounded-xl text-sm font-bold bg-brand-600 text-white transition-all";
+                tabSip.className = "px-6 py-2.5 rounded-xl text-sm font-bold text-slate-600 hover:text-brand-900 transition-all";
+                label.textContent = "One-Time Investment";
+                amountInput.min = 5000;
+                amountInput.max = 1000000;
+                amountInput.step = 5000;
+                amountInput.value = 100000;
+            }
+            calculateSIP();
+        }
+
+        // SIP & Lumpsum Calculator Logic
+        const sipAmountInput = document.getElementById('sip-amount');
+        const sipRateInput = document.getElementById('sip-rate');
+        const sipYearsInput = document.getElementById('sip-years');
+
+        const sipAmountDisplay = document.getElementById('sip-amount-display');
+        const sipRateDisplay = document.getElementById('sip-rate-display');
+        const sipYearsDisplay = document.getElementById('sip-years-display');
+
+        const totalInvestedEl = document.getElementById('total-invested');
+        const estReturnsEl = document.getElementById('est-returns');
+        const totalValueEl = document.getElementById('total-value');
+        const whatsappCalcBtn = document.getElementById('whatsapp-calc-btn');
+
+        function formatINR(num) {
+            return '₹' + Math.round(num).toLocaleString('en-IN');
+        }
+
+        function calculateSIP() {
+            const P = parseFloat(sipAmountInput.value);
+            const annualRate = parseFloat(sipRateInput.value);
+            const years = parseInt(sipYearsInput.value);
+
+            sipAmountDisplay.textContent = formatINR(P);
+            sipRateDisplay.textContent = annualRate + '%';
+            sipYearsDisplay.textContent = years + (years === 1 ? ' Year' : ' Years');
+
+            let totalValue = 0;
+            let totalInvested = 0;
+
+            if (currentCalcMode === 'sip') {
+                const n = years * 12;
+                const i = (annualRate / 12) / 100;
+                totalValue = P * ((Math.pow(1 + i, n) - 1) / i) * (1 + i);
+                totalInvested = P * n;
+            } else {
+                const r = annualRate / 100;
+                totalValue = P * Math.pow(1 + r, years);
+                totalInvested = P;
+            }
+
+            const estReturns = totalValue - totalInvested;
+
+            totalInvestedEl.textContent = formatINR(totalInvested);
+            estReturnsEl.textContent = formatINR(estReturns);
+            totalValueEl.textContent = formatINR(totalValue);
+
+            const planType = currentCalcMode === 'sip' ? `SIP of ${formatINR(P)}/month` : `Lumpsum of ${formatINR(P)}`;
+            const msg = `Hello Opera Wealth, I calculated a ${planType} for ${years} years (Est. Value: ${formatINR(totalValue)}). I want to start this plan.`;
+            whatsappCalcBtn.href = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`;
+        }
+
+        sipAmountInput.addEventListener('input', calculateSIP);
+        sipRateInput.addEventListener('input', calculateSIP);
+        sipYearsInput.addEventListener('input', calculateSIP);
+
+        // Auth & Privacy Modals
+        function openAuthModal(view) {
+            document.getElementById('auth-modal').classList.remove('hidden');
+            document.getElementById('auth-login-view').classList.add('hidden');
+            document.getElementById('auth-forgot-view').classList.add('hidden');
+            document.getElementById('auth-reset-view').classList.add('hidden');
+            document.getElementById('auth-dashboard-view').classList.add('hidden');
+
+            if (view === 'login') {
+                document.getElementById('auth-login-view').classList.remove('hidden');
+                const savedEmail = localStorage.getItem('ow_remember_email');
+                if (savedEmail) {
+                    const emailInput = document.querySelector('#auth-login-view input[type="email"]');
+                    if (emailInput) emailInput.value = savedEmail;
+                    document.getElementById('remember-me').checked = true;
+                }
+            } else if (view === 'forgot') {
+                document.getElementById('auth-forgot-view').classList.remove('hidden');
+            } else if (view === 'reset') {
+                document.getElementById('auth-reset-view').classList.remove('hidden');
+            } else if (view === 'dashboard') {
+                document.getElementById('auth-dashboard-view').classList.remove('hidden');
+            }
+        }
+        function closeAuthModal() {
+            document.getElementById('auth-modal').classList.add('hidden');
+        }
+        function handleDemoLogin(e) {
+            e.preventDefault();
+            const remember = document.getElementById('remember-me').checked;
+            const email = document.querySelector('#auth-login-view input[type="email"]').value.trim();
+            if (remember && email) {
+                localStorage.setItem('ow_remember_email', email);
+            } else {
+                localStorage.removeItem('ow_remember_email');
+            }
+            openAuthModal('dashboard');
+        }
+        function toggleLoginPassword() {
+            const input = document.getElementById('login-password');
+            const eye = document.getElementById('login-password-eye');
+            if (input.type === 'password') {
+                input.type = 'text';
+                eye.classList.remove('fa-eye');
+                eye.classList.add('fa-eye-slash');
+            } else {
+                input.type = 'password';
+                eye.classList.remove('fa-eye-slash');
+                eye.classList.add('fa-eye');
+            }
+        }
+        function handleForgotSubmit(e) {
+            e.preventDefault();
+            const email = document.getElementById('forgot-email').value.trim();
+            const msgEl = document.getElementById('reset-msg');
+            msgEl.innerHTML = `Demo OTP sent to <strong>${email}</strong>: <strong>123456</strong>`;
+            openAuthModal('reset');
+        }
+        function handleResetSubmit(e) {
+            e.preventDefault();
+            const otp = document.getElementById('reset-otp').value.trim();
+            const msgEl = document.getElementById('reset-msg');
+            if (otp !== '123456') {
+                msgEl.className = "mb-4 text-xs bg-red-50 border border-red-200 text-red-700 rounded-xl px-3.5 py-2.5";
+                msgEl.innerHTML = `Invalid OTP. For this demo preview, please enter <strong>123456</strong>.`;
+                return;
+            }
+            msgEl.className = "mb-4 text-xs bg-emerald-50 border border-emerald-200 text-emerald-700 rounded-xl px-3.5 py-2.5";
+            msgEl.innerHTML = `Password updated successfully! Returning to login...`;
+            setTimeout(() => {
+                openAuthModal('login');
+            }, 900);
+        }
+        function openPrivacyModal() {
+            document.getElementById('privacy-modal').classList.remove('hidden');
+        }
+        function closePrivacyModal() {
+            document.getElementById('privacy-modal').classList.add('hidden');
+        }
+
+        // Initialize on load
+        window.onload = function() {
+            calculateSIP();
+            renderFunds();
+            fetchLiveFundNAVs();
+
+            document.getElementById('fund-search').addEventListener('input', renderFunds);
+            document.querySelectorAll('.fund-filter-btn').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    currentFundCat = btn.getAttribute('data-cat');
+                    document.querySelectorAll('.fund-filter-btn').forEach(b => {
+                        b.className = "fund-filter-btn px-5 py-2 rounded-full text-sm font-semibold bg-white border border-slate-200 text-slate-700 hover:bg-slate-100 transition-all";
+                    });
+                    btn.className = "fund-filter-btn px-5 py-2 rounded-full text-sm font-semibold bg-brand-600 text-white shadow-sm transition-all";
+                    renderFunds();
+                });
+            });
+        };
+    </script>
+</body>
+</html>
