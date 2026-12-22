@@ -308,7 +308,7 @@
                 <div>
                     <span class="text-amber-600 font-bold text-sm uppercase tracking-wider">Precious Metals</span>
                     <h2 class="text-3xl sm:text-4xl font-extrabold text-brand-900 mt-1">Gold & Silver Rates</h2>
-                    <p class="text-slate-600 text-sm mt-2">Real-time spot rates in INR. <span id="rates-data-badge" class="bg-emerald-100 text-emerald-800 font-semibold px-2 py-0.5 rounded text-xs">Loading Live Rates...</span></p>
+                    <p class="text-slate-600 text-sm mt-2">Indicative Indian Bullion rates (incl. 6% Import Duty & 3% GST). <span id="rates-data-badge" class="bg-emerald-100 text-emerald-800 font-semibold px-2 py-0.5 rounded text-xs">Loading Live Rates...</span></p>
                 </div>
                 <p id="rates-updated-time" class="text-xs text-slate-500 flex items-center gap-2">
                     <i class="fa-regular fa-clock"></i> Fetching latest rates...
@@ -354,7 +354,6 @@
             </div>
         </div>
     </section>
-
     <!-- ==================== INTERACTIVE SIP & LUMPSUM CALCULATOR ==================== -->
     <section id="calculator" class="py-20 bg-slate-100">
         <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -728,7 +727,7 @@
                 </div>
 
                 <!-- Active SIP Holdings -->
-                <div class="space-y-3">
+               <div class="space-y-3">
                     <div class="flex justify-between items-center p-3.5 bg-slate-50 rounded-xl border border-slate-200">
                         <div>
                             <p class="font-bold text-slate-900 text-sm">Parag Parikh Flexi Cap Fund</p>
@@ -743,7 +742,8 @@
 
     <script>
         const WHATSAPP_NUMBER = "919828120538";
-        // Live Mutual Fund Scheme Codes (AMFI via MFAPI.in - Regular Growth Plans)
+        // Live Mutual Fund Scheme Codes
+
         const trackedFunds = [
             { code: "122640", name: "Parag Parikh Flexi Cap Fund", cat: "Equity", risk: "Very High" },
             { code: "118989", name: "HDFC Mid-Cap Opportunities Fund", cat: "Equity", risk: "Very High" },
@@ -1070,6 +1070,54 @@
                 if (badge) badge.textContent = "Live Data Unavailable";
             }
         }
+        async function fetchLiveMetalRates() {
+            const badge = document.getElementById('rates-data-badge');
+            const updatedEl = document.getElementById('rates-updated-time');
+            const TROY_OZ_TO_GRAM = 31.1034768;
+            // Adjust international spot price for India Customs Duty (6%) + GST (3%) + local bullion spread (~1.095x)
+            const INDIA_LANDED_MULTIPLIER = 1.06 * 1.03 * 1.003;
+
+            const renderRates = (spotGoldPerGram, spotSilverPerKg) => {
+                const gold24PerGram = spotGoldPerGram * INDIA_LANDED_MULTIPLIER;
+                const silverPerKg = spotSilverPerKg * INDIA_LANDED_MULTIPLIER;
+
+                document.getElementById('gold24-gram').textContent = '₹' + Math.round(gold24PerGram).toLocaleString('en-IN');
+                document.getElementById('gold24-10g').textContent = '₹' + Math.round(gold24PerGram * 10).toLocaleString('en-IN');
+                document.getElementById('gold22-gram').textContent = '₹' + Math.round(gold24PerGram * (22 / 24)).toLocaleString('en-IN');
+                document.getElementById('gold22-10g').textContent = '₹' + Math.round(gold24PerGram * (22 / 24) * 10).toLocaleString('en-IN');
+                document.getElementById('silver-kg').textContent = '₹' + Math.round(silverPerKg).toLocaleString('en-IN');
+                document.getElementById('silver-10g').textContent = '₹' + Math.round(silverPerKg / 100).toLocaleString('en-IN');
+
+                const now = new Date().toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit' });
+                if (badge) badge.textContent = "Live Indian Market Rate";
+                if (updatedEl) updatedEl.innerHTML = `<i class="fa-regular fa-clock"></i> Last updated: ${now} IST`;
+            };
+
+            try {
+                const [goldRes, silverRes, fxRes] = await Promise.all([
+                    fetch('https://api.gold-api.com/price/XAU', { cache: 'no-store' }),
+                    fetch('https://api.gold-api.com/price/XAG', { cache: 'no-store' }),
+                    fetch('https://open.er-api.com/v6/latest/USD', { cache: 'no-store' })
+                ]);
+                const goldData = await goldRes.json();
+                const silverData = await silverRes.json();
+                const fxData = await fxRes.json();
+                const usdToInr = fxData?.rates?.INR;
+
+                if (goldData?.price && silverData?.price && usdToInr) {
+                    renderRates(
+                        (goldData.price * usdToInr) / TROY_OZ_TO_GRAM,
+                        ((silverData.price * usdToInr) / TROY_OZ_TO_GRAM) * 1000
+                    );
+                    return;
+                }
+                throw new Error('Primary feed incomplete');
+            } catch (err) {
+                console.error('Failed to fetch live Gold & Silver rates:', err);
+                if (badge) badge.textContent = "Live Data Unavailable";
+            }
+        }
+
         window.onload = function() {
             calculateSIP();
             renderFunds();
